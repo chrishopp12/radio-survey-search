@@ -423,8 +423,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
     p.add_argument("--fov-arcmin", type=float, default=15.0,
                    help="Cutout field-of-view (arcmin). [default: 15]")
-    p.add_argument("--outdir", type=str, default="./radio_outputs",
-                   help="Output directory. [default: ./radio_outputs]")
+    p.add_argument("--outdir", type=str, default="./../radio_outputs",
+                   help="Output directory. [default: ./../radio_outputs]")
 
     # Survey toggles
     p.add_argument("--with-lotss", action="store_true", help="Retrieve LoTSS DR2 image + catalog.")
