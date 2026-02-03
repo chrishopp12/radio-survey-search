@@ -114,8 +114,4 @@ This is intended for **downstream automation** or integration into larger workfl
 - Expansion to additional radio surveys (e.g., MeerKAT, GMRT)
 - Integration into a broader multi-wavelength cluster lookup suite
 
----
 
-## License
-
-MIT License (or replace with your preferred license).
