@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-radio_surveys_lookup.py
+radio_search.py
 
 Download radio image cutouts + cone-search catalog tables for a target region.
 
