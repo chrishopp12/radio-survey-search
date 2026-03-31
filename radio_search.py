@@ -195,10 +195,7 @@ def safe_stem(s: str) -> str:
 
 def save_fits(hdul: fits.HDUList, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    if not is_fits_image_valid(hdul):
-        print(f"[WARN] FITS image appears invalid (no finite pixels): {path}")
-    else:
-        hdul.writeto(path, overwrite=True)
+    hdul.writeto(path, overwrite=True)
 
 
 def query_vizier_cone(
