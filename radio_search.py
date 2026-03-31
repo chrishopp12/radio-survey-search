@@ -354,11 +354,10 @@ def run_survey(
             save_fits(hdul, image_path)
             status["image_saved"] = True
             status["image_path"] = str(image_path)
-            print(f"  Image:   OK -> {image_path}")
         else:
             status["image_saved"] = False
             status["image_path"] = None
-            print("  Image:   BLANK (all NaN)")
+            status["notes"].append("image_blank")
 
     except Exception as e:
         status["notes"].append(f"image_failed: {e}")
@@ -382,8 +381,7 @@ def run_survey(
             else:
                 status["catalog_saved"] = False
                 status["catalog_path"] = None
-                status["notes"].append("no_catalog_configured")
-
+                status["notes"].append("catalog_empty")
 
         except Exception as e:
             status["notes"].append(f"catalog_failed: {e}")
@@ -393,6 +391,8 @@ def run_survey(
 
     if status["image_saved"]:
         print(f"  Image:   OK -> {status['image_path']}")
+    elif "image_blank" in status["notes"]:
+        print("  Image:   BLANK (all NaN)")
     else:
         print("  Image:   FAIL")
 
@@ -401,8 +401,6 @@ def run_survey(
         print(f"  Catalog: OK ({nrows} sources) -> {status['catalog_path']}")
     else:
         print("  Catalog: FAIL")
-
-
 
     return status
 
